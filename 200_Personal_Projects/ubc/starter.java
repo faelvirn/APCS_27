@@ -49,7 +49,12 @@ public class starter {
       System.out.println("You do, of course. But not here");
       System.out.println("");
       System.out.println("In your oldest brother's bed, you find a spool of thread and a pair of scissors tucked away beneath the sheets");
-      System.out.println("1. Take the thread \n2. Take the scissors \n3. Leave");
+      ArrayList<String> objects = new ArrayList<String> ();
+      objects.add("thread"); objects.add("scissors");
+      for(int i = 0; i < objects.size(); i++){
+        System.out.println("Take the " + objects);
+      }
+      System.out.println("3. Leave");
       action = input.nextInt();
       if(action == 1){
         game.inventory.add("thread");

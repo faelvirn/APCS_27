@@ -9,10 +9,10 @@ import pkg.*;
 
 class starter {
 	public static void main(String args[]) {
-        Scanner sc = new Scanner(System.in);
+        Scanner input = new Scanner(System.in);
         System.out.println("Please enter a difficulty level: 1, 2, or 3");
-        int diff = sc.nextInt();
-        sc.nextLine();
+        int diff = input.nextInt();
+        input.nextLine();
 
         /* 
             Basics of the game:
@@ -35,43 +35,179 @@ class starter {
         // Feel free to comment out the test code above when you start your assignment
 
         if(diff == 1){
-            /*
-                Difficulty level 1:
-                    The user will receive a series of colors as words (ex. "Red", "Blue", "Green", etc.)
-                    The user must type in the colors in the correct order
-
-                1. The game should repeat until the player loses
-                2. Each round, a new set of words is generated. The game starts at 1 word and adds one more word each round.
-                    - All words should be randomly chosen and stored to be checked later
-                    - Print each word when generated for the user to start to memorize
-                3. Tell the user to memorize the phrase then start the count down of 5 seconds
-                4. After the delay, print a bunch of new lines to clear the screen
-                5. Prompt the user to type in each color one at a time
-                    - Take in as many inputs as there words generated
-                    - Check all words against the generated list of words
-                    - ALL words should be taken in, THEN you can tell the user if they lost
-                    - This means checking and keeping track of if they lost or not
-                6. Once all inputs are taken in 
-                    - Tell the user if they lost or won
-                    - If they lost, print out the correct series of colors and end the game
-                    - If they won, start a new round with one more word (start back at step 1)
-            */
-
+            int round = 1;
+            boolean continuing = true;
+            while(continuing){
+                System.out.println("----------------------------");
+                String[] testColors = new String[round];
+                for(int i = 0; i < round; i++){
+                    testColors[i] = getColorWord();
+                    System.out.println(testColors[i]);
+                }
+                System.out.println("----------------------------");
+                System.out.println("Memorize the phrase above!");
+                System.out.print("You have: ");
+                delay(5);
+                for(int i = 0; i < 10; i++){
+                    System.out.println("");
+                }
+                System.out.println("Please enter the words you saw on separate lines!");
+                String[] attempt = new String[round];
+                int correct = 0;
+                for(int i = 0; i < round; i++){
+                    attempt[i] = input.nextLine();
+                    if(attempt[i].equals(testColors[i])){
+                        correct++;
+                    }
+                }
+                if(correct == round){
+                    System.out.println("You got it! Onto the next level!");
+                    round++;
+                }
+                else{
+                    continuing = false;
+                    System.out.println("You got it wrong!");
+                    System.out.print("WORDS ");
+                    for(int i = 0; i < round; i++){
+                        System.out.print(testColors[i] + " ");
+                    }
+                }
+            }
 
         }
         else if(diff == 2){
-            /*
-                Difficulty level 2:
-                    This should act the same as difficulty level 1 with the following changes:
-                    The user will receive a series of colors as words AND as text color (ex. "Red", "Blue", "Green", etc.)
-                    The computer will randomly choose either to check the word as text or as a color
-                    The user must type in the colors in the correct order by either text or text color
-                    Both the text words and the text colors should be stored to be checked later
-            */
-
-
+            int round = 1;
+            boolean continuing = true;
+            while(continuing){
+                System.out.println("----------------------------");
+                String[] testColors = new String[round];
+                String[] textColors = new String[round];
+                for(int i = 0; i < round; i++){
+                    testColors[i] = getColorWord();
+                    textColors[i] = getColorWord();
+                    Colors.print(testColors[i], "BRIGHT_"+textColors[i]);
+                    System.out.println("");
+                }
+                System.out.println("----------------------------");
+                System.out.println("Memorize the phrase above!");
+                System.out.print("You have: ");
+                delay(5);
+                for(int i = 0; i < 10; i++){
+                    System.out.println("");
+                }
+                int random = (int) ((Math.random() * 2)+1);
+                if(random == 1){
+                    System.out.println("Please enter the words you saw on separate lines!");
+                }
+                else{
+                    System.out.println("Please enter the text colors you saw on separate lines!");
+                }
+                String[] attempt = new String[round];
+                int correct = 0;
+                for(int i = 0; i < round; i++){
+                    attempt[i] = input.nextLine();
+                    if(attempt[i].equals(testColors[i])){
+                        if(random == 1)
+                            correct++;
+                    }
+                    if(attempt[i].equals(textColors[i])){
+                        if(random == 2)
+                            correct++;
+                    }
+                }
+                if(correct == round){
+                    System.out.println("You got it! Onto the next level!");
+                    round++;
+                }
+                else{
+                    continuing = false;
+                    System.out.println("You got it wrong!");
+                    System.out.print("WORDS ");
+                    for(int i = 0; i < round; i++){
+                        System.out.print(testColors[i] + " ");
+                    }
+                    System.out.println("");
+                    System.out.print("TEXT COLORS ");
+                    for(int i = 0; i < round; i++){
+                        System.out.print(testColors[i] + " ");
+                    }
+                    System.out.println("");
+                }
+        }
         }
         else if(diff == 3){
+            int round = 1;
+            boolean continuing = true;
+            while(continuing){
+                System.out.println("----------------------------");
+                String[] testColors = new String[round];
+                String[] textColors = new String[round];
+                String[] backgroundColors = new String[round];
+                for(int i = 0; i < round; i++){
+                    testColors[i] = getColorWord();
+                    textColors[i] = getColorWord();
+                    backgroundColors[i] = getColorWord();
+                    Colors.print(testColors[i], "BRIGHT_"+textColors[i], "BG_"+backgroundColors[i]);
+                    System.out.println("");
+                }
+                System.out.println("----------------------------");
+                System.out.println("Memorize the phrase above!");
+                System.out.print("You have: ");
+                delay(5);
+                for(int i = 0; i < 10; i++){
+                    System.out.println("");
+                }
+                int random = (int) ((Math.random() * 3)+1);
+                if(random == 1){
+                    System.out.println("Please enter the words you saw on separate lines!");
+                }
+                else if(random == 3){
+                    System.out.println("Please enter the background colors you saw on seperate lines!");
+                }
+                else{
+                    System.out.println("Please enter the text colors you saw on separate lines!");
+                }
+                String[] attempt = new String[round];
+                int correct = 0;
+                for(int i = 0; i < round; i++){
+                    attempt[i] = input.nextLine();
+                    if(attempt[i].equals(testColors[i])){
+                        if(random == 1)
+                            correct++;
+                    }
+                    if(attempt[i].equals(textColors[i])){
+                        if(random == 2)
+                            correct++;
+                    }
+                    if(attempt[i].equals(backgroundColors[i])){
+                        if(random == 3)
+                            correct++;
+                    }
+                }
+                if(correct == round){
+                    System.out.println("You got it! Onto the next level!");
+                    round++;
+                }
+                else{
+                    continuing = false;
+                    System.out.println("You got it wrong!");
+                    System.out.print("WORDS ");
+                    for(int i = 0; i < round; i++){
+                        System.out.print(testColors[i] + " ");
+                    }
+                    System.out.println("");
+                    System.out.print("TEXT COLORS ");
+                    for(int i = 0; i < round; i++){
+                        System.out.print(testColors[i] + " ");
+                    }
+                    System.out.println("");
+                    System.out.print("BACKGROUND COLORS ");
+                    for(int i = 0; i < round; i++){
+                        System.out.print(backgroundColors[i] + " ");
+                    }
+                    System.out.println("");
+                }
+        }
             /*
                 Difficulty level 3:
                     This should act the same as difficulty level 2 with the following changes:

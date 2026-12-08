@@ -30,9 +30,31 @@ class starter {
 			System.out.println("7. Most common word (common)");
 			String choice = sc.nextLine();
 			System.out.println();
+			System.out.println(choice);
 
-			// Your code goes here.
-
+			System.out.println("----------");
+			if(choice.equals("2")){
+				printsArray(arr);
+			}
+			if(choice.equals("3")){
+				printsArrayBack(arr);
+			}
+			if(choice.equals("4")){
+				System.out.println("How many words would you like?");
+				int number = sc.nextInt();
+				printsNumber(arr, number);
+				sc.nextLine();
+			}
+			if(choice.equals("6")){
+				System.out.println("There are " + arr.length + " words in " + textFile);
+			}
+			if(choice.equals("7")){
+				System.out.print(mostCommon(arr));
+				System.out.println(" is the most common word in " + textFile);
+			}
+			if(choice.equals("end")){
+				break;
+			}
 			System.out.println("----------");
 		}
 	}
@@ -42,7 +64,9 @@ class starter {
 		The printsArray method prints the entire array given.
 	*/
 	public static void printsArray(String[] arr){
-
+		for(int i = 0; i < arr.length-1; i++){
+			System.out.print(arr[i] + " ");
+		}
 	}
 
 
@@ -50,7 +74,9 @@ class starter {
 		The printsArrayBack method prints the entire array given in opposite order.
 	*/
 	public static void printsArrayBack(String[] arr){
-
+		for(int i = arr.length-1; i > 0; i--){
+			System.out.print(arr[i] + " ");
+		}
 	}
 
 
@@ -60,7 +86,13 @@ class starter {
 			This should immediately end the method.
 	*/
 	public static void printsNumber(String[] arr, int num){
-
+		if(num > arr.length){
+		}
+		else{
+			for(int i = 0; i < num; i++){
+				System.out.print(arr[i] + " ");
+			}
+		}
 	}
 
 
@@ -70,8 +102,13 @@ class starter {
 		The count is returned to the call.
 	*/
 	public static int checksArray(String[] arr, String check){
-
-		return 0;	// Dummy value, delete when needed.
+		int occurences = 0;
+		for(int i = 0; i < arr.length; i++){
+			if(arr[i].equals(check)){
+				occurences++;
+			}
+		}
+		return occurences;
 	}
 
 
@@ -82,8 +119,17 @@ class starter {
 		Do this one last!
 	*/
 	public static String mostCommon(String[] arr){
-
-		return "";	// Dummy value, delete when needed.
+		String com = "";
+		int[] frequencies = new int[arr.length];
+		int max = 0;
+		for(int i = 0; i < arr.length; i++){
+			frequencies[i] = checksArray(arr, arr[i]);
+			if(frequencies[i] > max){
+				com = arr[i];
+				max = frequencies[i];
+			}
+		}
+		return com;
 	}
 
 

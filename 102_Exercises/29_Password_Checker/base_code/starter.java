@@ -20,16 +20,47 @@ class starter {
 		String [] passwords = new String[count];		// This is the array you will be using.
 
         //Reading each line of the file using Scanner class
-		int i = 0;
+		int m = 0;
         while(sc.hasNextLine()){		//Checks if there's a nextLine, breaks if none found.
             String line = sc.nextLine();
-            passwords[i] = line;
-			i++;
+            passwords[m] = line;
+			m++;
         }  
 
 		/* ----------------------------------------------------------------------------------------- */
 		// Start here, use the array passwords
-
-		
+        int[] strength = new int[1000000];
+        String[] symbols = {"!", "@", "#", "$", "%", "^", "&", "*"};
+        for(int i = 0; i < passwords.length; i++){
+            if(passwords[i].length() >= 8){
+                strength[i]++;
+            }
+            for(int j = 0; j < symbols.length; j++){
+                if(passwords[i].indexOf(symbols[j]) > -1){
+                    strength[i]++;
+                    break;
+                }
+            }
+            if(strength[i] == 2){
+                strength[i] = 3;
+            }
+        }
+        int baby = 0;
+        int weak = 0;
+        int strong = 0;
+        for(int i = 0; i < strength.length; i++){
+            if(strength[i] == 0){
+                baby++;
+            }
+            if(strength[i] == 1){
+                weak++;
+            }
+            if(strength[i] == 3){
+                strong++;
+            }
+        }
+        System.out.println("Weak: " + baby + " passwords");
+        System.out.println("Medium: " + weak + " passwords");
+        System.out.println("Strong: " + strong + " passwords");
 	}
 }
